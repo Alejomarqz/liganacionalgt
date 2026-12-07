@@ -4,7 +4,7 @@ import { Image, View, StyleSheet } from 'react-native';
 import { useDesign } from '../../design/useDesign';
 import { Txt, Surface, TeamCrest, Pill, EmptyState } from '../../ui';
 import Pitch from './Pitch';
-import { teamColor as clubColor } from '../teams/useTeamColor';
+import { teamColor as clubColor, teamTrim } from '../teams/useTeamColor';
 import EventIcon from './EventIcon';
 
 const SubRow = memo(function SubRow({ p, marks, colors, onPress, last }) {
@@ -72,7 +72,7 @@ function Lineups({ model, onPlayer }) {
         </View>
       </View>
 
-      <Pitch starters={side.starters} formation={formations[sideKey]} marks={playerMarks} teamColor={teamColor} onPlayer={onPlayer} />
+      <Pitch starters={side.starters} formation={formations[sideKey]} marks={playerMarks} teamColor={teamColor} teamTrim={teamTrim(match[sideKey])} onPlayer={onPlayer} />
 
       {side.subs.length ? (
         <View>

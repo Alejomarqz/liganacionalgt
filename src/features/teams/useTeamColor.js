@@ -59,6 +59,16 @@ export function teamColor(team, fallback) {
   return hit ? ensureDark(hit) : fallback;
 }
 
+// Color del cuello/detalle de la camiseta (alineaciones)
+const CLUB_TRIM = {
+  mixco: '#FFD60A', 'deportivo-mixco': '#FFD60A', 'aurora-fc': '#FFD60A', aurora: '#FFD60A',
+  'san-pedro': '#F2C230', 'deportivo-san-pedro': '#F2C230', guastatoya: '#111111', marquense: '#111111',
+};
+export function teamTrim(team, fallback = '#FFFFFF') {
+  if (!team) return fallback;
+  return CLUB_TRIM[team.slug] || CLUB_TRIM[slugify(team.name)] || fallback;
+}
+
 /** Hook para mantener la misma API en las pantallas. */
 export function useTeamColor(team, fallback) {
   return teamColor(team, fallback);
