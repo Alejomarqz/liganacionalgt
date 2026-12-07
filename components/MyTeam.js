@@ -75,7 +75,7 @@ import {
 ========================================================= */
 
 const API_BASE =
-  'https://liganacionalgt.com/sistema/api';
+  'https://datos.liganacionalgt.com/api';
 
 const WP_BASE =
   'https://liganacionalgt.com/wp-json/wp/v2';

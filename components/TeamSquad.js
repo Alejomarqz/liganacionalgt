@@ -37,7 +37,7 @@ import {
 ========================================================= */
 
 const API_BASE =
-  'https://liganacionalgt.com/sistema/api';
+  'https://datos.liganacionalgt.com/api';
 
 
 const ROLE_LABELS = {

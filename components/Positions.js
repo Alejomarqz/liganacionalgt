@@ -49,7 +49,7 @@ import {
 } from '../services/ligaNacionalApi';
 
 const API =
-  'https://liganacionalgt.com/sistema/api';
+  'https://datos.liganacionalgt.com/api';
 
 const COLOR = {
   blue: '#285FFF',

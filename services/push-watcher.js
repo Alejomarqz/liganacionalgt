@@ -1,7 +1,7 @@
 // services/push-watcher.js
 // ─────────────────────────────────────────────────────────────
 // Vigilante automático de notificaciones push (GRATIS: usa FCM).
-// Lee NUESTRA API (liganacionalgt.com/sistema/api), detecta cambios y
+// Lee NUESTRA API (datos.liganacionalgt.com/api), detecta cambios y
 // envía la notificación a quien sigue el partido o a los equipos:
 //
 //   • Alineaciones confirmadas      • ¡Arrancó el partido!
@@ -15,7 +15,7 @@
 //   pm2 start services/push-watcher.js --name lngt-push-watcher
 //
 // Variables opcionales (.env):
-//   API_BASE=https://liganacionalgt.com/sistema/api
+//   API_BASE=https://datos.liganacionalgt.com/api
 //   GLOBAL_TOPIC=liganacionalgt           (todos los usuarios)
 //   GLOBAL_EVENTS=goal,final              (qué también va a TODOS; vacío = nada)
 //   STATE_FILE=./push-state.json
@@ -25,7 +25,7 @@ const path = require('path');
 const admin = require('firebase-admin');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
 
-const API_BASE = (process.env.API_BASE || 'https://liganacionalgt.com/sistema/api').replace(/\/+$/, '');
+const API_BASE = (process.env.API_BASE || 'https://datos.liganacionalgt.com/api').replace(/\/+$/, '');
 const GLOBAL_TOPIC = process.env.GLOBAL_TOPIC || 'liganacionalgt';
 const GLOBAL_EVENTS = new Set(String(process.env.GLOBAL_EVENTS ?? 'goal,final').split(',').map((s) => s.trim()).filter(Boolean));
 const STATE_FILE = process.env.STATE_FILE || path.join(__dirname, 'push-state.json');

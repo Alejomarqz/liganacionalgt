@@ -4,7 +4,7 @@
 // - Deduplicación: dos pantallas pidiendo lo mismo = 1 request
 // - Errores tipados (TIMEOUT, OFFLINE, HTTP, API)
 
-export const API_BASE = 'https://liganacionalgt.com/sistema/api';
+export const API_BASE = 'https://datos.liganacionalgt.com/api';
 const TIMEOUT_MS = 12000;
 const RETRIES = 2;
 
