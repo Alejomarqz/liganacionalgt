@@ -12,6 +12,16 @@ const CLUB_COLORS = {
   xelaju: '#B5121B',
   'xelaju-mc': '#B5121B',
   guastatoya: '#C99700',
+  mixco: '#1F4FA0',
+  'deportivo-mixco': '#1F4FA0',
+  'coban-imperial': '#1E56B3',
+  'san-pedro': '#7B1730',
+  'deportivo-san-pedro': '#7B1730',
+  suchitepequez: '#1D3C8F',
+  malacateco: '#8C1424',
+  marquense: '#B88A00',
+  'aurora-fc': '#1D4FC4',
+  aurora: '#1D4FC4',
 };
 
 function hexToRgb(hex) {

@@ -9,7 +9,7 @@ import { useDesign } from '../design/useDesign';
 import { hitSlop } from '../design/tokens';
 import { Txt, Surface, PressableScale, Slash, TeamCrest, SkeletonCard, EmptyState, StadiumBackdrop } from '../ui';
 import { useScorers } from '../api/liga';
-import { MAX_TRIES, BLUR_BY_TRY, buildPool, loadState, saveState, pickAnswer, compare, finishDay, shareText, todayKey } from '../features/games/daily';
+import { MAX_TRIES, BLUR_BY_TRY, buildPool, loadState, saveState, compare, finishDay, shareText, todayKey, sharedAnswerId } from '../features/games/daily';
 import { submitDaily, dailyPoints } from '../features/games/quinielaStore';
 import { getUid } from '../features/games/identity';
 import { isRewardedReady, showRewarded } from '../../ads/AdRewardedManager';
@@ -66,8 +66,21 @@ export default function DailyPlayerScreen({ navigation }) {
     loadState().then(setState);
   }, []);
 
-  const answer = useMemo(() => (state && pool.length ? pickAnswer(state, pool) : null), [state, pool]);
   const today = state?.days?.[todayKey()] || null;
+  // El jugador del día es el mismo para todos: lo dicta Firestore (ver sharedAnswerId)
+  const [sharedId, setSharedId] = useState(null);
+  useEffect(() => {
+    if (!state || !pool.length || today?.answerId) return;
+    let alive = true;
+    sharedAnswerId(pool).then((id) => alive && setSharedId(id));
+    return () => {
+      alive = false;
+    };
+  }, [state, pool, today?.answerId]);
+  const answer = useMemo(() => {
+    const id = today?.answerId || sharedId;
+    return id ? pool.find((p) => p.id === String(id)) || null : null;
+  }, [today?.answerId, sharedId, pool]);
   const guesses = useMemo(() => (today?.guesses || []).map((id) => pool.find((p) => p.id === id)).filter(Boolean), [today, pool]);
   const done = Boolean(today?.done);
   const won = Boolean(today?.won);

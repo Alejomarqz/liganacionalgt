@@ -132,6 +132,17 @@ service cloud.firestore {
       allow update, delete: if false;
     }
 
+    // ───────── Jugador del día: el mismo para todos (lo fija el primero del día) ─────────
+    match /daily_answer/{date} {
+      allow read: if true;
+      allow create: if signedIn()
+        && date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && request.resource.data.playerId is string
+        && request.resource.data.playerId.size() <= 20
+        && request.resource.data.keys().hasOnly(['playerId', 'createdAt']);
+      allow update, delete: if false;
+    }
+
     // ───────── Ligas con amigos ─────────
     match /quiniela_leagues/{code} {
       allow read: if signedIn();

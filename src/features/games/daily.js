@@ -2,6 +2,7 @@
 // Lógica de "¿Quién es el jugador?": jugador del día, intentos, pistas y racha.
 // Todo en el teléfono (sin servidor). El jugador del día es el mismo para todos:
 // sale de la fecha de Guatemala + lista de goleadores ordenada por id.
+import firestore from '@react-native-firebase/firestore';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { gt } from '../../api/clock';
 
@@ -95,4 +96,30 @@ export function shareText({ won, tries, streak }) {
   const months = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
   const squares = Array.from({ length: won ? tries : MAX_TRIES }, (_, i) => (won && i === tries - 1 ? '🟩' : '🟥')).join('');
   return `¿Quién es el jugador? · ${p.day} ${months[p.month]}\n${won ? `${tries}/${MAX_TRIES}` : `X/${MAX_TRIES}`} ${squares}${streak > 1 ? `\n🔥 Racha de ${streak} días` : ''}\nJuega en la app oficial de la Liga Nacional GT`;
+}
+
+/**
+ * Jugador del día COMPARTIDO: el mismo para todos (competencia justa).
+ * El primero que abre el reto en el día lo fija en Firestore (daily_answer/{fecha});
+ * los demás lo leen. Así no cambia aunque alguien meta gol y cambie la lista de goleadores.
+ * Si no hay internet, se usa el cálculo por fecha (casi siempre el mismo).
+ */
+export async function sharedAnswerId(pool) {
+  const k = todayKey();
+  const ref = firestore().collection('daily_answer').doc(k);
+  const enPool = (id) => pool.some((p) => p.id === String(id));
+  try {
+    const snap = await ref.get();
+    const id = snap?.data?.()?.playerId;
+    if (id && enPool(id)) return String(id);
+    const candidato = pool[hash(`lngt-${k}`) % pool.length].id;
+    await firestore().runTransaction(async (tx) => {
+      const s2 = await tx.get(ref);
+      if (!s2?.data?.()?.playerId) tx.set(ref, { playerId: candidato, createdAt: firestore.FieldValue.serverTimestamp() });
+    });
+    const fin = (await ref.get())?.data?.()?.playerId;
+    return fin && enPool(fin) ? String(fin) : candidato;
+  } catch {
+    return pool.length ? pool[hash(`lngt-${k}`) % pool.length].id : null;
+  }
 }

@@ -4,6 +4,7 @@ import { Image, View, StyleSheet } from 'react-native';
 import { useDesign } from '../../design/useDesign';
 import { Txt, Surface, TeamCrest, Pill, EmptyState } from '../../ui';
 import Pitch from './Pitch';
+import { teamColor as clubColor } from '../teams/useTeamColor';
 import EventIcon from './EventIcon';
 
 const SubRow = memo(function SubRow({ p, marks, colors, onPress, last }) {
@@ -52,7 +53,8 @@ function Lineups({ model, onPlayer }) {
 
   const team = match[sideKey];
   const side = lineups[sideKey];
-  const teamColor = sideKey === 'home' ? colors.primaryStrong : '#B4203A';
+  // color real de cada club (si no está en el mapa: azul Liga para local, rojo para visita)
+  const teamColor = clubColor(match[sideKey], sideKey === 'home' ? colors.primaryStrong : '#B4203A');
 
   return (
     <View style={{ gap: space[4] }}>

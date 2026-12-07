@@ -27,6 +27,7 @@ import FooterTabs from '../../components/FooterTabs';
 import TeamSearchModal from '../../components/TeamSearchModal';
 import AdFooter from '../../ads/AdFooter';
 import NativeAdCard from '../../ads/NativeAdCard';
+import { useGameStats } from '../features/games/useGameStats';
 
 const LOGO = require('../../resources/logogrande.png');
 
@@ -56,6 +57,13 @@ function Header({ onSearch, onMore, top }) {
 function Featured({ match, onOpen, onPredict }) {
   const reminder = useMatchReminder(match && !match.isFinished ? match : null);
   return <FeaturedMatch match={match} onPress={() => onOpen(match)} onPredict={onPredict} reminderOn={reminder.on} onToggleReminder={reminder.toggle} />;
+}
+
+// Al abrir la app se recalculan y publican mis puntos de quiniela y reto diario,
+// así el ranking nacional queda al día aunque no entre a Juegos.
+function ScoreSync() {
+  useGameStats();
+  return null;
 }
 
 export default function HomeScreen({ navigation }) {
@@ -115,6 +123,7 @@ export default function HomeScreen({ navigation }) {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
+      <ScoreSync />
       <ScrollView
         contentContainerStyle={{ paddingBottom: 100 + insets.bottom }}
         showsVerticalScrollIndicator={false}
