@@ -10,6 +10,7 @@ import { useDesign } from '../design/useDesign';
 import { hitSlop } from '../design/tokens';
 import { Txt, Surface, PressableScale, Pill, Slash, TeamCrest, SkeletonCard, EmptyState, ConfirmSheet } from '../ui';
 import { formatDayHeader, formatTime24, gt, seasonLabel } from '../api/clock';
+import { roundOrder, roundShort } from '../api/liga';
 import { savePick } from '../features/games/quinielaStore';
 import NativeAdCard from '../../ads/NativeAdCard';
 import { showInterstitialIfReady } from '../../ads/AdManager';
@@ -201,7 +202,7 @@ export default function QuinielaScreen({ navigation, route }) {
   const rounds = useMemo(() => {
     const map = new Map();
     for (const m of matchesQ.matches) {
-      if (m.round?.id && !map.has(m.round.id)) map.set(m.round.id, { id: m.round.id, order: m.round.sortOrder ?? m.round.number ?? 0, short: m.round.stageType === 'regular' ? `J${m.round.number}` : m.round.name, name: m.round.name });
+      if (m.round?.id && !map.has(m.round.id)) map.set(m.round.id, { id: m.round.id, order: roundOrder(m.round), short: roundShort(m.round), name: m.round.name });
     }
     return [...map.values()].sort((x, y) => x.order - y.order);
   }, [matchesQ.matches]);

@@ -117,6 +117,13 @@ export function formatKickoff(date) {
 export const formatTime = formatTime24;
 
 // Guatemala: Apertura (jul–dic) · Clausura (ene–jun)
+// Nombre del torneo actual: lo dicta el sistema (Torneos → Activar en el panel).
+// Si aún no llegó, se estima por la fecha (jul–dic Apertura, ene–jun Clausura).
+let SEASON_NAME = null;
+export function setSeasonName(name) {
+  if (name && typeof name === 'string') SEASON_NAME = name.trim();
+}
 export function seasonLabel(d = new Date()) {
+  if (SEASON_NAME) return SEASON_NAME;
   return `${d.getMonth() >= 6 ? 'Apertura' : 'Clausura'} ${d.getFullYear()}`;
 }

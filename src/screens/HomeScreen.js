@@ -12,7 +12,7 @@ import { useDesign } from '../design/useDesign';
 import { hitSlop } from '../design/tokens';
 import { Txt, SectionHeader, Pill, PressableScale, SkeletonCard, ErrorState, OfflineBanner, EmptyState, StadiumBackdrop, ContentSheet } from '../ui';
 
-import { useHome, useMatches, useStandings, useScorers, selectMatchday } from '../api/liga';
+import { useHome, useMatches, useStandings, useScorers, selectMatchday, roundOrder, roundShort } from '../api/liga';
 import FeaturedMatch from '../features/matches/FeaturedMatch';
 import FixtureList from '../features/matches/FixtureList';
 import StandingsTable, { computeForms } from '../features/standings/StandingsTable';
@@ -79,8 +79,8 @@ export default function HomeScreen({ navigation }) {
       if (m.round?.id && !map.has(m.round.id)) {
         map.set(m.round.id, {
           id: m.round.id,
-          order: m.round.sortOrder ?? m.round.number ?? 0,
-          short: m.round.stageType === 'regular' ? `J${m.round.number}` : m.round.name,
+          order: roundOrder(m.round),
+          short: roundShort(m.round),
         });
       }
     }

@@ -18,6 +18,7 @@ const MIN_MS = 1600; // tiempo mínimo: que la animación se vea completa
 const MAX_MS = 5000; // sin internet igual entra (con lo guardado)
 
 const STEPS = [
+  ['season', 'Cargando el torneo…', fetchers.season],
   ['matches', 'Cargando partidos…', fetchers.matches],
   ['standings', 'Actualizando la tabla…', fetchers.standings],
   ['home', 'Preparando la jornada…', fetchers.home],

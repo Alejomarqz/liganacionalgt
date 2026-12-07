@@ -2,6 +2,7 @@
 // Endpoints del Núcleo Liga Nacional GT + hooks listos para pantallas.
 // Única fuente de datos de la app v3: el Núcleo de liganacionalgt.com.
 
+import { setSeasonName } from './clock';
 import { useMemo } from 'react';
 import { request } from './client';
 import { useQuery } from './store';
@@ -48,6 +49,14 @@ export const fetchers = {
   },
   standings: () => api.standings(),
   scorers: () => api.scorers(),
+  // Torneo actual (el activo más reciente) → nombre que muestra toda la app
+  season: async () => {
+    const raw = await request('seasons.php');
+    const list = pickArray(raw, 'seasons', 'data', 'items');
+    const active = list.filter((x) => Number(x.active) === 1).sort((a, b) => Number(b.id) - Number(a.id))[0] || list[0] || null;
+    if (active?.name) setSeasonName(active.name);
+    return active;
+  },
 };
 
 export function useMatches() {
@@ -94,6 +103,18 @@ export function useTeams() {
 const byKickoff = (a, b) => (a.kickoff?.getTime() || 0) - (b.kickoff?.getTime() || 0);
 
 /** Agrupa partidos para el Home: en vivo, siguiente, jornada actual. */
+/* Fases: la regular por número; las finales siempre después y en orden lógico
+   (aunque en el panel no se les ponga número de orden). */
+const STAGE_RANK = { playoff: 1, round_of_16: 2, quarterfinal: 3, semifinal: 4, final: 5, other: 6 };
+export function roundOrder(round) {
+  if (!round) return 0;
+  const regular = !round.stageType || round.stageType === 'regular';
+  if (round.sortOrder != null) return round.sortOrder;
+  if (regular) return round.number ?? 0;
+  return 1000 + (STAGE_RANK[round.stageType] ?? 6) * 10 + (round.number ?? 0);
+}
+export const roundShort = (round) => (!round?.stageType || round.stageType === 'regular' ? `J${round?.number ?? ''}` : round.name || 'Fase final');
+
 export function selectMatchday(matches, featuredRoundId) {
   const sorted = [...matches].sort(byKickoff);
   const live = sorted.filter((m) => m.isLive);
