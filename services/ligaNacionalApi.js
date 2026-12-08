@@ -5,7 +5,7 @@
 // y dejar progresivamente las APIs antiguas.
 //
 // Base:
-// https://liganacionalgt.com/sistema/api
+// https://datos.liganacionalgt.com/api
 //
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -16,7 +16,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 ========================================================= */
 
 export const LIGA_API_BASE =
-  'https://liganacionalgt.com/sistema/api';
+  'https://datos.liganacionalgt.com/api';
 
 const REQUEST_TIMEOUT = 15000;
 

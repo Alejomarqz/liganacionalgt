@@ -81,7 +81,7 @@ import {
 ========================================================= */
 
 const API_BASE =
-  'https://liganacionalgt.com/sistema/api';
+  'https://datos.liganacionalgt.com/api';
 
 const {
   width: SCREEN_W,

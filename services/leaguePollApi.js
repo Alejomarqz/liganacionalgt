@@ -4,7 +4,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 
 const API_BASE =
-  'https://liganacionalgt.com/sistema/api';
+  'https://datos.liganacionalgt.com/api';
 
 const VOTER_TOKEN_KEY =
   'lngt_voter_token_v1';
